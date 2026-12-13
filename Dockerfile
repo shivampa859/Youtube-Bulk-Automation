@@ -34,4 +34,4 @@ ENV PATH=/home/user/.local/bin:$PATH
 EXPOSE 7860
 
 # Start Streamlit
-CMD ["streamlit", "run", "app.py", "--server.port=7860", "--server.address=0.0.0.0"]
+CMD ["streamlit", "run", "app.py", "--server.port=7860", "--server.address=0.0.0.0", "--server.maxUploadSize=10240"]

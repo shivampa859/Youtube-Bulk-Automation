@@ -21,7 +21,7 @@ def get_credentials():
     1. YOUTUBE_TOKEN_JSON environment variable
        - Used for Docker / Hugging Face deployment.
 
-    2. Local token.json
+    2. Local credentials/token.json
        - Used during local development.
 
     3. Local credentials/client_secret.json
@@ -59,14 +59,16 @@ def get_credentials():
             ) from error
 
 
-    if credentials is None and os.path.exists("token.json"):
+    local_token_file = "credentials/token.json"
+
+    if credentials is None and os.path.exists(local_token_file):
 
         print(
-            "Loading YouTube credentials from token.json..."
+            f"Loading YouTube credentials from {local_token_file}..."
         )
 
         credentials = Credentials.from_authorized_user_file(
-            "token.json",
+            local_token_file,
             SCOPES
         )
 
@@ -178,8 +180,10 @@ def get_credentials():
 
     try:
 
+        os.makedirs(os.path.dirname(local_token_file), exist_ok=True)
+
         with open(
-            "token.json",
+            local_token_file,
             "w"
         ) as token:
 
@@ -188,13 +192,13 @@ def get_credentials():
             )
 
         print(
-            "YouTube OAuth token saved to token.json."
+            f"YouTube OAuth token saved to {local_token_file}."
         )
 
     except Exception as error:
 
         print(
-            "Warning: Could not save token.json:",
+            f"Warning: Could not save {local_token_file}:",
             error
         )
 

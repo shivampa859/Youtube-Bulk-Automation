@@ -175,7 +175,8 @@ Do not return:
 
 def generate_image_with_cloudflare(
     prompt,
-    aspect_ratio
+    aspect_ratio,
+    output_path="generated_thumbnail.png"
 ):
     """
     Sends the Gemini-generated thumbnail prompt
@@ -410,10 +411,9 @@ Format:
 
     # Save thumbnail
 
-    output_path = (
-        "generated_thumbnail.png"
-    )
-
+    output_dir = os.path.dirname(output_path)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
 
     success = cv2.imwrite(
         output_path,
@@ -462,7 +462,8 @@ Format:
 # Thumbnail pipeline
 
 def generate_thumbnail(
-    video_path
+    video_path,
+    output_path="generated_thumbnail.png"
 ):
     """
     Complete thumbnail pipeline:
@@ -545,7 +546,8 @@ def generate_thumbnail(
 
     thumbnail_path = generate_image_with_cloudflare(
         thumbnail_prompt,
-        aspect_ratio
+        aspect_ratio,
+        output_path=output_path
     )
 
 

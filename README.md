@@ -1,6 +1,6 @@
-# YouTube AI Automation – AI-Powered YouTube Video Publishing System
+# YouTube Bulk Automation – AI-Powered YouTube Video Publishing System
 
-YouTube AI Automation is an AI-powered video publishing application built using Python and Streamlit.
+YouTube Bulk Automation is the advanced version of **YouTube AI Automation** — an AI-powered video publishing application built using Python and Streamlit.
 
 The project automates major parts of the YouTube publishing workflow, including video analysis, metadata generation, thumbnail generation, video format detection, video conversion, thumbnail selection, YouTube uploading, scheduling, and upload history management.
 
@@ -36,7 +36,7 @@ The main goal of this project is to reduce the manual work involved in preparing
 ## Project Architecture
 
 ```text
-                              YouTube AI Automation
+                              YouTube Bulk Automation
                                        │
                                        ▼
                               Streamlit Web Interface
