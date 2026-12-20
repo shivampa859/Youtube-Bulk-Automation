@@ -1,4 +1,5 @@
 import os
+import sys
 import shutil
 import tempfile
 import json
@@ -10,6 +11,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import streamlit as st
+
+# Streamlit Cloud logs may use a restricted locale. Keep Python output UTF-8 safe.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+    except (AttributeError, OSError, ValueError):
+        pass
 
 from services.gemini_service import analyze_video
 from services.thumbnail_service import generate_thumbnail

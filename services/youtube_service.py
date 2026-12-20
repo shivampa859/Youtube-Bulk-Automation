@@ -32,7 +32,7 @@ def get_credentials():
     """
 
     credentials = None
-    token_json = os.getenv("YOUTUBE_TOKEN_JSON")
+    token_json = get_secret("YOUTUBE_TOKEN_JSON")
 
     if token_json:
 
@@ -113,9 +113,7 @@ def get_credentials():
         return credentials
 
 
-    client_config_json = os.getenv(
-        "YOUTUBE_CLIENT_CONFIG_JSON"
-    )
+    client_config_json = get_secret("YOUTUBE_CLIENT_CONFIG_JSON")
 
     local_client_secret = (
         "credentials/client_secret.json"
